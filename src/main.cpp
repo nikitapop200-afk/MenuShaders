@@ -498,7 +498,7 @@ public:
                 (std::string)CCFileUtils::get()->fullPathForFilename("any-frag.glsl"_spr, false);
         }
 
-        auto vertexSource = file::readString(vertexPath);
+        auto vertexSource = file::readString(vertexPath.string());
         if (!vertexSource)
             return Err("failed to read vertex shader at path {}: {}", vertexPath.string(),
                 vertexSource.unwrapErr());
