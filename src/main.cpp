@@ -503,7 +503,7 @@ public:
             return Err("failed to read vertex shader at path {}: {}", vertexPath.string(),
                 vertexSource.unwrapErr());
 
-        auto fragmentSourceRes = file::readString(fragmentPath);
+        auto fragmentSourceRes = file::readString(fragmentPath.string());
         if (!fragmentSourceRes)
             return Err("failed to read fragment shader at path {}: {}", fragmentPath.string(),
                 fragmentSourceRes.unwrapErr());
