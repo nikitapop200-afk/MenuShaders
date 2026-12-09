@@ -515,10 +515,10 @@ public:
                 // mainImage to main
                 auto str = fmt::format(
                     "#define {} gl_FragCoord.xy\n#define {} gl_FragColor\n{}{}{}",
-                    match.get<4>().str(), match.get<3>().str(),
-                    match.get<1>().str(), match.get<2>().str(), match.get<5>().str()
+                    match.template get<4>().str(), match.template get<3>().str(),
+                    match.template get<1>().str(), match.template get<2>().str(), match.template get<5>().str()
                 );
-                fragmentSource.replace(match.get<0>().begin(), match.get<0>().end(), str);
+                fragmentSource.replace(match.template get<0>().begin(), match.template get<0>().end(), str);
 
                 // uniforms
                 // iChannelTime, iChannelResolution, iChanneli and iDate are not supported
